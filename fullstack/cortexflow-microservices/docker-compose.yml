@@ -1,0 +1,84 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: cortexflow-postgres
+    environment:
+      POSTGRES_DB: cortexflow
+      POSTGRES_USER: cortexflow
+      POSTGRES_PASSWORD: cortexflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: cortexflow-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: cortexflow-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  redis:
+    image: redis:7
+    container_name: cortexflow-redis
+    ports:
+      - "6379:6379"
+
+  case-service:
+    build:
+      context: ./case-service
+    container_name: cortexflow-case-service
+    depends_on:
+      - postgres
+      - kafka
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cortexflow
+      SPRING_DATASOURCE_USERNAME: cortexflow
+      SPRING_DATASOURCE_PASSWORD: cortexflow
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    ports:
+      - "8081:8081"
+
+  workflow-service:
+    build:
+      context: ./workflow-service
+    container_name: cortexflow-workflow-service
+    depends_on:
+      - kafka
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    ports:
+      - "8082:8082"
+
+  api-gateway-service:
+    build:
+      context: ./api-gateway-service
+    container_name: cortexflow-api-gateway
+    depends_on:
+      - case-service
+      - workflow-service
+    environment:
+      CASE_SERVICE_URL: http://case-service:8081
+      WORKFLOW_SERVICE_URL: http://workflow-service:8082
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

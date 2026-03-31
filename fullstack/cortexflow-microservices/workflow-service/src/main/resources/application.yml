@@ -1,0 +1,26 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: workflow-service
+  kafka:
+    bootstrap-servers: localhost:9092
+
+camunda:
+  bpm:
+    admin-user:
+      id: demo
+      password: demo
+      firstName: Demo
+    filter:
+      create: All tasks
+    generic-properties:
+      properties:
+        historyTimeToLive: P7D
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

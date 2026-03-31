@@ -1,0 +1,111 @@
+# =========================
+# Secrets / Credentials
+# =========================
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets.*
+credentials.*
+*.secret
+*.token
+
+# Keep safe examples tracked
+!.env.example
+!.env.sample
+
+# =========================
+# Java / Maven / Spring Boot
+# =========================
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+logs/
+*.log
+spring.log
+
+# PID / temp runtime
+*.pid
+*.pid.lock
+*.seed
+
+# =========================
+# Node / Frontend (Vite/React/TS)
+# =========================
+node_modules/
+dist/
+build/
+.npm/
+.pnpm-store/
+.yarn/
+.yarn-cache/
+.parcel-cache/
+coverage/
+*.tsbuildinfo
+vite.svg
+
+# =========================
+# Docker
+# =========================
+*.tar
+docker-data/
+**/.docker/
+
+# =========================
+# Database / local data
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+*.mv.db
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =========================
+# Archives / backups
+# =========================
+*.zip
+*.7z
+*.gz
+*.rar
+*.bak
+*.tmp
+*.swp
+*.swo
+
+# =========================
+# Test artifacts
+# =========================
+test-output/
+surefire-reports/
+failsafe-reports/
